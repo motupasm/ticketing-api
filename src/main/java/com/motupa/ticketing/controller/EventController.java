@@ -36,14 +36,16 @@ public class EventController {
     public EventResponse get(@PathVariable Long id) {
         return eventService.findById(id);
     }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public EventResponse create(@Valid @RequestBody EventRequest request) {
         return eventService.create(request);
     }
 
-    @PutMapping
-    public EventResponse update(@PathVariable Long id, @Valid @RequestBody EventRequest request) {
+    @PutMapping("/{id}")
+    public EventResponse update(@PathVariable Long id,
+                                @Valid @RequestBody EventRequest request) {
         return eventService.update(id, request);
     }
 

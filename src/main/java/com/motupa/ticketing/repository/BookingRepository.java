@@ -1,0 +1,31 @@
+package com.motupa.ticketing.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import com.motupa.ticketing.entity.Booking;
+import com.motupa.ticketing.entity.BookingStatus;
+
+public interface BookingRepository extends JpaRepository<Booking, Long> {
+
+    @Query("""
+            select coalesce(sum(b.quantity), 0L)
+            from Booking b
+            where b.event.id = :eventId and b.status = :status
+            """)
+    long sumQuantityByEventAndStatus(@Param("eventId") Long eventId,
+            @Param("status") BookingStatus status);
+
+    @Query("""
+            select b from Booking b
+            join fetch b.event
+            where b.user.id = :userId
+            order by b.createdAt desc
+            """)
+    List<Booking> findingByUserIdWithEvent(@Param("userId") Long userId);
+
+    boolean existsByEventId(Long eventId);
+}

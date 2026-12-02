@@ -1,9 +1,18 @@
 package com.motupa.ticketing.repository;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.motupa.ticketing.entity.Event;
 
-public interface EventRepository extends JpaRepository<Event , Long> {
+import jakarta.persistence.LockModeType;
 
+public interface EventRepository extends JpaRepository<Event, Long> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select e from Event e where e.id = :id")
+    Optional<Event> findByIdForUpdate(@Param("id") Long id);
 }
