@@ -59,4 +59,9 @@ public class GlobalExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
                 "The operation conflicts with existing data");
     }
+
+    @ExceptionHandler(CapacityBelowBookedException.class)
+    public ProblemDetail handleCapacityBelowBooked(CapacityBelowBookedException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    }
 }
